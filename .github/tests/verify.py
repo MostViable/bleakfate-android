@@ -12,15 +12,23 @@ DOWNLOAD = "https://github.com/MostViable/bleakfate-android/releases/latest/down
 def verify_docs():
     for name, other in [("README.md", "README.ru.md"), ("README.ru.md", "README.md")]:
         text = (ROOT / name).read_text(encoding="utf-8")
-        for value in (DOWNLOAD, CERTIFICATE, "BLEAKFATE.apk.sha256", f'href="{other}"'):
+        buttons = re.findall(r'<a href="([^"]*)"><b>[^<]*BLEAKFATE\.apk</b></a>', text)
+        instructions = re.findall(r"\[`BLEAKFATE\.apk`\]\(([^)]*)\)", text)
+        if not buttons or not instructions or set(buttons + instructions) != {DOWNLOAD}:
+            raise SystemExit(f"{name} must link the download button and install step to the latest APK")
+        for value in (CERTIFICATE, "BLEAKFATE.apk.sha256", f'href="{other}"', "[SECURITY.md](SECURITY.md)"):
             if value not in text:
                 raise SystemExit(f"{name} is missing {value}")
-        for path in re.findall(r'(?:src|href)="([^"]+)"', text):
+        headings = {title.lower().replace(" ", "-") for title in re.findall(r"^## (.+)$", text, re.M)}
+        links = re.findall(r'(?:src|href)="([^"]*)"', text) + re.findall(r"\]\(([^)\s]*)\)", text)
+        for path in links:
+            if path.startswith("#") and path[1:] not in headings:
+                raise SystemExit(f"{name} has a missing section")
             if path.startswith(("#", "https://")):
                 continue
             target = (ROOT / path.split("#")[0]).resolve()
             if not target.is_relative_to(ROOT) or not target.is_file():
-                raise SystemExit(f"{name} has a missing or invalid local asset")
+                raise SystemExit(f"{name} has a missing or invalid local link")
 
 
 def verify_download(folder, report):

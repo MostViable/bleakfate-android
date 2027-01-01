@@ -40,7 +40,8 @@ jobs:
           gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP" \
             --pattern BLEAKFATE.apk --pattern BLEAKFATE.apk.sha256
       - name: Verify the signature, certificate and checksum without executing the APK
+        shell: bash
         run: |
           signer=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)
-          "$signer" verify --print-certs "$RUNNER_TEMP/BLEAKFATE.apk" \
-            | python3 -I .github/tests/verify.py "$RUNNER_TEMP"
+          report=$("$signer" verify --print-certs "$RUNNER_TEMP/BLEAKFATE.apk")
+          python3 -I .github/tests/verify.py "$RUNNER_TEMP" <<< "$report"
