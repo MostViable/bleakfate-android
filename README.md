@@ -15,7 +15,7 @@
 
 <p align="center">
   <a href="https://github.com/MostViable/bleakfate-android/releases/latest/download/BLEAKFATE.apk"><img alt="free trial: 3 days" src="https://img.shields.io/badge/free%20trial-3%20days-2fa36b?style=flat-square"></a>
-  <img alt="version: 0.9.0" src="https://img.shields.io/badge/version-0.9.0-3f7d6b?style=flat-square">
+  <a href="https://github.com/MostViable/bleakfate-android/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/MostViable/bleakfate-android?style=flat-square&amp;color=3f7d6b"></a>
   <img alt="stage: beta" src="https://img.shields.io/badge/stage-beta-3f7d6b?style=flat-square">
   <img alt="platform: Android 7.0+" src="https://img.shields.io/badge/platform-Android%207.0%2B-2a5a4d?style=flat-square&logo=android&logoColor=white">
   <img alt="UI: Russian and English" src="https://img.shields.io/badge/UI-RU%20%2B%20EN-31566e?style=flat-square">
